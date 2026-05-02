@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOMBRE Y SOCIEDAD - VERSIÓN ANIMADA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Urbanist:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <style>
+        :root {
+            --p-lavanda: #f3e8ff; --p-menta: #f0fdf4; --p-crema: #fffbeb;
+            --texto: #1e293b; --acento: #bc84ee; --secundario: #ff823a;
+        }
+
+        * { box-sizing: border-box; }
+        body { background-color: #f1f5f9; margin: 0; padding: 40px 0; display: flex; flex-direction: column; align-items: center; font-family: 'Urbanist', sans-serif; color: var(--texto); scroll-behavior: smooth; }
+
+        .slide {
+            width: 1280px; height: 720px; background: white; border-radius: 40px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1); margin-bottom: 80px;
+            padding: 60px; position: relative; overflow: hidden; display: flex;
+            flex-direction: column; border: 1px solid #e2e8f0;
+        }
+
+        h1 { font-family: 'Montserrat', sans-serif; font-size: 100px; font-weight: 900; color: var(--texto); line-height: 1.1; margin: 0; text-transform: uppercase; }
+        h1 span { color: var(--secundario); }
+        
+        h2 { font-family: 'Montserrat', sans-serif; font-size: 56px; color: var(--acento); margin-bottom: 25px; border-left: 18px solid var(--secundario); padding-left: 30px; text-transform: uppercase; }
+        p, li { font-size: 28px; line-height: 1.5; color: #475569; }
+
+        /* ANIMACIONES PERSONALIZADAS */
+        .reveal-on-scroll { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .slide:hover .reveal-on-scroll { opacity: 1; transform: translateY(0); }
+
+        .img-wrap { 
+            border-radius: 40px; overflow: hidden; height: 90%; 
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1); border: 8px solid var(--p-crema);
+            transition: transform 0.5s ease;
+        }
+        .img-wrap:hover { transform: scale(1.03); } /* Movimiento al pasar el mouse por la imagen */
+        .img-wrap img { width: 100%; height: 100%; object-fit: cover; }
+
+        .interactive-box { background: var(--p-lavanda); border: 3px solid var(--acento); border-radius: 30px; padding: 35px; cursor: pointer; transition: 0.3s; }
+        .interactive-box:hover { transform: translateY(-5px); background: #f9f5ff; }
+        .reveal-content { display: none; margin-top: 20px; color: #1e293b; border-top: 2px solid var(--acento); padding-top: 20px; animation: fadeInDown 0.5s; }
+        .interactive-box.active .reveal-content { display: block; }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; height: 100%; }
+        .arg-badge { background: var(--texto); color: white; padding: 10px 30px; border-radius: 50px; font-size: 24px; font-weight: 800; display: inline-block; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="slide animate__animated animate__fadeIn" style="background: linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)), url('https://images.pexels.com/photos/3184418/pexels-photo-3184418.jpeg?auto=compress&cs=tinysrgb&w=1280'); background-size: cover; background-position: center; justify-content: center;">
+    <div style="text-align: center;" class="animate__animated animate__zoomIn">
+        <h1>HOMBRE Y<br><span>SOCIEDAD</span></h1>
+        <p style="font-size: 44px; margin-top: 20px; font-weight: 800; color: var(--acento);">Gerencia con Sentido Humano</p>
+        <div style="margin-top: 40px; background: white; padding: 25px; border-radius: 20px; display: inline-block; border: 2px solid var(--secundario);">
+            <p style="font-weight: 800; margin: 0; font-size: 32px;">Harold Steven Niño Herrera & Yuliana Valeria Sandoval</p>
+        </div>
+    </div>
+</div>
+
+<div class="slide" style="background: var(--p-menta);">
+    <h2 class="animate__animated animate__slideInLeft">Nuestra <span>Postura</span></h2>
+    <div style="margin: auto; text-align: center; max-width: 1000px;" class="reveal-on-scroll">
+        <div style="background: white; padding: 60px; border-radius: 40px; border: 4px solid var(--acento);">
+            <p style="font-size: 48px; font-weight: 800; line-height: 1.3;">
+                "La relación hombre-sociedad en la gerencia no es un cálculo frío de rentabilidad, sino un compromiso ético."
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="slide">
+    <h2>No hay <span>No-Intelectuales</span></h2>
+    <div class="grid-2">
+        <div class="img-wrap animate__animated animate__fadeInLeft"><img src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1280"></div>
+        <div class="reveal-on-scroll">
+            <div class="interactive-box" onclick="this.classList.toggle('active')">
+                <p style="font-weight: 800;">¿Qué nos define realmente?<br><strong>(CLIC PARA VER)</strong></p>
+                <div class="reveal-content">
+                    <p>Nuestra función no es solo poseer títulos, sino ejercer una <strong>función social directiva</strong> que organiza la realidad social.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide" style="background: var(--p-lavanda); text-align: center; justify-content: center;">
+    <h1 class="animate__animated animate__pulse animate__infinite">¡GRACIAS!</h1>
+    <p style="font-size: 32px; margin-top: 30px;">Presentación Interactiva - Maestría USTA</p>
+</div>
+
+<script>
+    // Script simple para activar animaciones al bajar
+    document.addEventListener('scroll', function() {
+        var reveals = document.querySelectorAll('.reveal-on-scroll');
+        for (var i = 0; i < reveals.length; i++) {
+            var windowHeight = window.innerHeight;
+            var revealTop = reveals[i].getBoundingClientRect().top;
+            if (revealTop < windowHeight - 100) {
+                reveals[i].style.opacity = "1";
+                reveals[i].style.transform = "translateY(0)";
+            }
+        }
+    });
+</script>
+
+</body>
+</html>
